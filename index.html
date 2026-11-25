@@ -413,6 +413,37 @@ footer{background:var(--bg);border-top:1px solid var(--bdr);padding:3rem 0}
 /* ════ RESPONSIVE ══════════════════════════════════ */
 @media(max-width:1100px){.bento{grid-template-columns:repeat(2,1fr)}.bc.s2{grid-column:auto}.msnry{columns:2}.agrid{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr}}
 @media(max-width:768px){.navl,.cta-clay{display:none}.ham{display:flex}.hvis{display:none}.hgrid{gap:0;padding-top:calc(var(--navH)+2rem);min-height:auto;padding-bottom:4rem}.avis{display:none}.bento{grid-template-columns:1fr}.bc.s2,.bc.sr{grid-column:auto;grid-row:auto}.cgrid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}#dotnav{display:none}.msnry{columns:1}.infogrid{grid-template-columns:1fr}.hstats{gap:1.5rem}.pad{padding:80px 0}}
+
+.span.on .rev { opacity: 1 !important; transform: none !important; }
+
+/* ── SEMESTER 3 CARD DOCUMENT BUTTONS ──────────────── */
+.span.on .rev { opacity: 1 !important; transform: none !important; }
+.card-doc-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.card-doc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 100px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s var(--ease);
+  backdrop-filter: blur(8px);
+}
+.card-doc-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+}
 </style>
 </head>
 <body>
@@ -441,10 +472,11 @@ footer{background:var(--bg);border-top:1px solid var(--bdr);padding:3rem 0}
       </a>
     </div>
     <ul class="navl">
-      <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#bedcourse">B.Ed Course</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#awards">Awards</a></li><li><a href="#reflection">Reflection</a></li>
+      <li><a href="#bedcourse" onclick="document.querySelector('.sbtn.s3')?.click()">Semester 3</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#reflection">Reflection</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-r">
@@ -456,24 +488,22 @@ footer{background:var(--bg);border-top:1px solid var(--bdr);padding:3rem 0}
 </nav>
 <!-- MOBILE MENU -->
 <div id="mob">
-  <a href="#about"    class="mlink">About</a><a href="#skills"   class="mlink">Skills</a>
+  <a href="#about"     class="mlink">About</a>
   <a href="#bedcourse" class="mlink">B.Ed Course</a>
-  <a href="#projects" class="mlink">Projects</a>
-  <a href="#awards"   class="mlink">Awards</a><a href="#reflection" class="mlink">Reflection</a>
-  <a href="#contact"  class="mlink">Contact</a>
+  <a href="#bedcourse" class="mlink" onclick="document.querySelector('.sbtn.s3')?.click()">Semester 3</a>
+  <a href="#awards"    class="mlink">Awards</a>
+  <a href="#reflection" class="mlink">Reflection</a>
+  <a href="#contact"   class="mlink">Contact</a>
 </div>
 <!-- DOT NAV -->
 <nav id="dotnav">
-  <div class="dn on"  data-s="hero"     data-l="Home"></div>
-  <div class="dn"     data-s="about"    data-l="About"></div>
-  <div class="dn"     data-s="skills"   data-l="Skills"></div>
+  <div class="dn on"  data-s="hero"      data-l="Home"></div>
+  <div class="dn"     data-s="about"     data-l="About"></div>
   <div class="dn"     data-s="bedcourse" data-l="B.Ed Course"></div>
-  <div class="dn"     data-s="projects" data-l="Projects"></div>
-  <div class="dn"     data-s="awards"   data-l="Awards"></div>
-  <div class="dn"     data-s="testi"    data-l="Testimonials"></div>
+  <div class="dn"     data-s="awards"    data-l="Awards"></div>
+  <div class="dn"     data-s="testi"     data-l="Testimonials"></div>
   <div class="dn"     data-s="reflection" data-l="Reflection"></div>
-  <div class="dn"     data-s="gallery"  data-l="Gallery" style="display:none"></div>
-  <div class="dn"     data-s="contact"  data-l="Contact"></div>
+  <div class="dn"     data-s="contact"   data-l="Contact"></div>
 </nav>
 <!-- COLLEGE BANNER -->
 <div id="college-banner" style="background:linear-gradient(135deg,rgba(13,15,26,.98),rgba(18,21,43,.98));border-bottom:1px solid rgba(245,158,11,.2);padding:.7rem 5%;position:relative;z-index:999;margin-top:var(--navH)">
@@ -628,11 +658,12 @@ footer{background:var(--bg);border-top:1px solid var(--bdr);padding:3rem 0}
     <h2 class="sh rev">B.Ed. <span class="g">Course Work</span></h2>
     <p style="font-size:14px;color:var(--mute);margin-top:.6rem;margin-bottom:.2rem" class="rev">MSVM's New College of Education, Nashik · Affiliated to SPPU Pune</p>
     <div class="sem-strip rev">
-      <button class="sbtn s1 on" data-sp="sp-sem1">📘 SEM 1</button>
-      <button class="sbtn s2"   data-sp="sp-sem2">📙 SEM 2</button>
+      <button class="sbtn s1" data-sp="sp-sem1">📘 SEM 1</button>
+      <button class="sbtn s2" data-sp="sp-sem2">📙 SEM 2</button>
+      <button class="sbtn s3 on" data-sp="sp-sem3">📕 SEM 3</button>
     </div>
     <!-- SEM 1 PANEL -->
-    <div class="span on" id="sp-sem1">
+    <div class="span" id="sp-sem1">
       <!-- 101 : sky blue -->
       <div class="pc rev" style="background:linear-gradient(135deg,rgba(14,165,233,.13),rgba(56,189,248,.07));border-color:rgba(56,189,248,.35)" onclick="window.open('https://drive.google.com/drive/folders/1TwMzFl9VnySUhxkKi1SXyXK0B8Q58mKE','_blank')">
         <div class="pci" style="background:linear-gradient(135deg,#061828,#0e4a72)"><span style="font-size:44px">👶</span><div class="pci-overlay"></div></div>
@@ -1039,9 +1070,136 @@ footer{background:var(--bg);border-top:1px solid var(--bdr);padding:3rem 0}
         </div>
 
       </div>
-      </div>
     </div>
+
+    <!-- SEM 3 PANEL (DIRECT GOOGLE DRIVE PDF INTEGRATION) -->
+    <div class="span on" id="sp-sem3">
+
+      <!-- Course 301 : Rose / Crimson -->
+      <div class="pc rev" style="background:linear-gradient(135deg,rgba(244,63,94,.14),rgba(251,113,133,.07));border-color:rgba(251,113,133,.38)" onclick="if(!event.target.closest('.card-doc-btn')){window.open('https://drive.google.com/file/d/1gixT_Q_qPQc0uQzr4QXXNGh9XUJZ4_7s/view?usp=sharing','_blank');}">
+        <div class="pci" style="background:linear-gradient(135deg,#24060e,#6b0e24)"><span style="font-size:44px">💻</span><div class="pci-overlay"></div></div>
+        <div class="pcb">
+          <div class="pcat" style="color:#fb7185">SEM 3 · Course 301</div>
+          <h3 style="color:#ffe4e6">Advanced, Innovative &amp; Digital Pedagogy</h3>
+          <p>Differentiated teaching plan tailored for diverse learners (slow, average, advanced). Project-Based Learning (PBL) instructional design. Evaluated on LMS, Google Classroom, MOOCs, and AR/VR in education.</p>
+          <div class="card-doc-btns">
+            <a href="https://drive.google.com/file/d/1gixT_Q_qPQc0uQzr4QXXNGh9XUJZ4_7s/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(244,63,94,.2);border:1px solid rgba(244,63,94,.5);color:#fecdd3" onclick="event.stopPropagation()">📄 Open Main Document (39 pgs) ↗</a>
+            <a href="https://drive.google.com/file/d/1GMWs46YZBL4rAwHY-l9yKsfDXFpyHiz2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(251,113,133,.3);color:#ffe4e6" onclick="event.stopPropagation()">🎯 Open MCQ Assessment ↗</a>
+            <a href="https://drive.google.com/file/d/1QKOKS0rf7J7cLyv3v5S9nptvji13b0Bm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(251,113,133,.3);color:#ffe4e6" onclick="event.stopPropagation()">✍️ Open Preliminary Exam ↗</a>
+          </div>
+        </div>
+        <div class="pc-arrow">↗</div>
+      </div>
+
+      <!-- Course 302 : Emerald Green -->
+      <div class="pc rev d1" style="background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(52,211,153,.07));border-color:rgba(52,211,153,.38)" onclick="if(!event.target.closest('.card-doc-btn')){window.open('https://drive.google.com/file/d/16_NOUnyoSb_BrsdPpbuCoeWMs8rgSJ0L/view?usp=sharing','_blank');}">
+        <div class="pci" style="background:linear-gradient(135deg,#041a10,#0c5230)"><span style="font-size:44px">🏛️</span><div class="pci-overlay"></div></div>
+        <div class="pcb">
+          <div class="pcat" style="color:#34d399">SEM 3 · Course 302</div>
+          <h3 style="color:#d1fae5">Quality &amp; Management of School Education</h3>
+          <p>On-site school visit &amp; quality observation audit schedule. Comprehensive evaluation of classroom learning environment, infrastructure, student support services, institutional planning, and TQM.</p>
+          <div class="card-doc-btns">
+            <a href="https://drive.google.com/file/d/16_NOUnyoSb_BrsdPpbuCoeWMs8rgSJ0L/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(16,185,129,.2);border:1px solid rgba(52,211,153,.5);color:#a7f3d0" onclick="event.stopPropagation()">🏛️ Open Quality Audit (44 pgs) ↗</a>
+            <a href="https://drive.google.com/file/d/1hO4Mpkaoxbd5rSp3tc-rRTX51SoyO0-B/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(52,211,153,.3);color:#d1fae5" onclick="event.stopPropagation()">🎯 Open MCQ Assessment ↗</a>
+            <a href="https://drive.google.com/file/d/1zCFcRSFCkdph3JNad0zysur7zwLkxfJU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(52,211,153,.3);color:#d1fae5" onclick="event.stopPropagation()">✍️ Open Preliminary Exam ↗</a>
+          </div>
+        </div>
+        <div class="pc-arrow">↗</div>
+      </div>
+
+      <!-- Course 303 : Amber / Gold -->
+      <div class="pc rev d2" style="background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(251,191,36,.07));border-color:rgba(251,191,36,.38)" onclick="if(!event.target.closest('.card-doc-btn')){window.open('https://drive.google.com/file/d/1gFD92_DJ32b4OnfYTegb7h3Pv79mpqbT/view?usp=sharing','_blank');}">
+        <div class="pci" style="background:linear-gradient(135deg,#1e0e00,#5e3000)"><span style="font-size:44px">📈</span><div class="pci-overlay"></div></div>
+        <div class="pcb">
+          <div class="pcat" style="color:#fbbf24">SEM 3 · Course 303</div>
+          <h3 style="color:#fef3c7">Understanding Disciplines — Economics</h3>
+          <p>Critical textbook analysis evaluating curriculum standards, content depth, and pedagogical presentation. Written tutorial on Economics discipline (BED 303-10) addressing core concepts and teaching methods.</p>
+          <div class="card-doc-btns">
+            <a href="https://drive.google.com/file/d/1gFD92_DJ32b4OnfYTegb7h3Pv79mpqbT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(245,158,11,.2);border:1px solid rgba(251,191,36,.5);color:#fde68a" onclick="event.stopPropagation()">📖 Open Textbook Analysis (47 pgs) ↗</a>
+            <a href="https://drive.google.com/file/d/1Ah7hQFY4V7vaVHTlff16gbEZKLQu4Clo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.3);color:#fef3c7" onclick="event.stopPropagation()">📝 Open Economics Tutorial ↗</a>
+          </div>
+        </div>
+        <div class="pc-arrow">↗</div>
+      </div>
+
+      <!-- Courses 304–305 : Sky Blue -->
+      <div class="pc rev" style="background:linear-gradient(135deg,rgba(14,165,233,.14),rgba(56,189,248,.07));border-color:rgba(56,189,248,.38)" onclick="if(!event.target.closest('.card-doc-btn')){window.open('https://drive.google.com/file/d/1L2LHtAdyOEsn-JPKhZA0frL7BkQ5ghk6/view?usp=sharing','_blank');}">
+        <div class="pci" style="background:linear-gradient(135deg,#021428,#065888)"><span style="font-size:44px">📋</span><div class="pci-overlay"></div></div>
+        <div class="pcb">
+          <div class="pcat" style="color:#38bdf8">SEM 3 · Courses 304–305</div>
+          <h3 style="color:#e0f2fe">Teaching Competency IV: Block Teaching</h3>
+          <p>133-page extensive practicum portfolio of supervised block teaching lessons at secondary school level in Science and Mathematics (Std 6th–8th). Complete lesson notes, values, micro-skills, and evaluation.</p>
+          <div class="card-doc-btns">
+            <a href="https://drive.google.com/file/d/1L2LHtAdyOEsn-JPKhZA0frL7BkQ5ghk6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(14,165,233,.2);border:1px solid rgba(56,189,248,.5);color:#bae6fd" onclick="event.stopPropagation()">📋 Open Full Lesson Plans (133 pgs) ↗</a>
+          </div>
+        </div>
+        <div class="pc-arrow">↗</div>
+      </div>
+
+      <!-- Course 305 : Purple / Violet -->
+      <div class="pc rev d1" style="background:linear-gradient(135deg,rgba(168,85,247,.14),rgba(192,132,252,.07));border-color:rgba(192,132,252,.38)" onclick="if(!event.target.closest('.card-doc-btn')){window.open('https://drive.google.com/file/d/1eUEKalE85zyGx5CxKQ1Tg9qrDe4jhc0k/view?usp=sharing','_blank');}">
+        <div class="pci" style="background:linear-gradient(135deg,#130422,#36126a)"><span style="font-size:44px">🎒</span><div class="pci-overlay"></div></div>
+        <div class="pcb">
+          <div class="pcat" style="color:#c084fc">SEM 3 · Course 305</div>
+          <h3 style="color:#f3e8ff">School Internship Programme II (3 Portfolios)</h3>
+          <p>Complete multi-part internship portfolio: Situational &amp; value-based lessons, student development activities, experienced teacher observations, peer reviews, co-curricular planning, and test blue prints.</p>
+          <div class="card-doc-btns">
+            <a href="https://drive.google.com/file/d/1eUEKalE85zyGx5CxKQ1Tg9qrDe4jhc0k/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(168,85,247,.2);border:1px solid rgba(192,132,252,.5);color:#e9d5ff" onclick="event.stopPropagation()">🎒 Open Internship Part 1 (109 pgs) ↗</a>
+            <a href="https://drive.google.com/file/d/1VMqUgiRhqJeHS9BE-U13KcDwu9KmhjtN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(192,132,252,.3);color:#f3e8ff" onclick="event.stopPropagation()">🎪 Co-curricular Report (52 pgs) ↗</a>
+            <a href="https://drive.google.com/file/d/1E_EBzQDJzdLUW3HdwKiUIJAo8ZgB_zn2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(255,255,255,.06);border:1px solid rgba(192,132,252,.3);color:#f3e8ff" onclick="event.stopPropagation()">📊 Assessment &amp; Blue Print (63 pgs) ↗</a>
+          </div>
+        </div>
+        <div class="pc-arrow">↗</div>
+      </div>
+
+      <!-- Course 306 : Indigo / Royal Blue -->
+      <div class="pc rev d2" style="background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(129,140,248,.07));border-color:rgba(129,140,248,.38)" onclick="if(!event.target.closest('.card-doc-btn')){window.open('https://drive.google.com/file/d/1_nBIQ_cOiiBpWhkDYFWl7XiF5w6esgxp/view?usp=sharing','_blank');}">
+        <div class="pci" style="background:linear-gradient(135deg,#080a28,#1a1e6a)"><span style="font-size:44px">🔬</span><div class="pci-overlay"></div></div>
+        <div class="pcb">
+          <div class="pcat" style="color:#818cf8">SEM 3 · Course 306</div>
+          <h3 style="color:#e0e7ff">Educational Research Project (Action Research)</h3>
+          <p>46-page school-based Action Research project. Problem formulation, hypothesis testing, research tool construction, empirical classroom data collection, statistical analysis, and pedagogical recommendations.</p>
+          <div class="card-doc-btns">
+            <a href="https://drive.google.com/file/d/1_nBIQ_cOiiBpWhkDYFWl7XiF5w6esgxp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(99,102,241,.2);border:1px solid rgba(129,140,248,.5);color:#c7d2fe" onclick="event.stopPropagation()">🔬 Open Action Research Project (46 pgs) ↗</a>
+          </div>
+        </div>
+        <div class="pc-arrow">↗</div>
+      </div>
+
+      <!-- Course 307 : Teal & Fuchsia -->
+      <div class="pc rev" style="background:linear-gradient(135deg,rgba(20,184,166,.14),rgba(45,212,191,.07));border-color:rgba(45,212,191,.38)" onclick="if(!event.target.closest('.card-doc-btn')){window.open('https://drive.google.com/file/d/1GLGtnl0x_oam1J-Lwh9-kIgKZFLx9d3Z/view?usp=sharing','_blank');}">
+        <div class="pci" style="background:linear-gradient(135deg,#041818,#0c4a44)"><span style="font-size:44px">🌱</span><div class="pci-overlay"></div></div>
+        <div class="pcb">
+          <div class="pcat" style="color:#2dd4bf">SEM 3 · Course 307</div>
+          <h3 style="color:#ccfbf1">Positive Behaviour Support &amp; Mentoring</h3>
+          <p>Course 307-A observation of behavioral practices &amp; Positive Behaviour Support (PBS) Plan (26 pgs). Course 307-B Mentoring in Education journal documenting structured session logs, guidance, and outcomes (48 pgs).</p>
+          <div class="card-doc-btns">
+            <a href="https://drive.google.com/file/d/1GLGtnl0x_oam1J-Lwh9-kIgKZFLx9d3Z/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(20,184,166,.2);border:1px solid rgba(45,212,191,.5);color:#99f6e4" onclick="event.stopPropagation()">🌱 307-A PBS Plan (26 pgs) ↗</a>
+            <a href="https://drive.google.com/file/d/1qKVgt-FFU1vO9JvNDsTnukqnX6r_WdxJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(217,70,239,.18);border:1px solid rgba(240,114,255,.4);color:#fae8ff" onclick="event.stopPropagation()">💬 307-B Mentoring Journal (48 pgs) ↗</a>
+          </div>
+        </div>
+        <div class="pc-arrow">↗</div>
+      </div>
+
+      <!-- Course 308 : Warm Orange -->
+      <div class="pc rev d1" style="background:linear-gradient(135deg,rgba(249,115,22,.14),rgba(251,146,60,.07));border-color:rgba(251,146,60,.38)" onclick="if(!event.target.closest('.card-doc-btn')){window.open('https://drive.google.com/file/d/1L0ErHpR1_0nUcW0g3lzRtLFcTDDhopPK/view?usp=sharing','_blank');}">
+        <div class="pci" style="background:linear-gradient(135deg,#200800,#602000)"><span style="font-size:44px">📝</span><div class="pci-overlay"></div></div>
+        <div class="pcb">
+          <div class="pcat" style="color:#fb923c">SEM 3 · Course 308-A</div>
+          <h3 style="color:#ffedd5">Teacher Progression — Recruitment &amp; Entrance Exams</h3>
+          <p>Analytical comparative study of Maharashtra Pavitra Portal, KVS, NVS, and State Government teacher recruitment processes. Comparative analysis of Teacher Eligibility Tests (TET, CTET, TAIT pattern, syllabus, and preparation).</p>
+          <div class="card-doc-btns">
+            <a href="https://drive.google.com/file/d/1L0ErHpR1_0nUcW0g3lzRtLFcTDDhopPK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-doc-btn" style="background:rgba(249,115,22,.2);border:1px solid rgba(251,146,60,.5);color:#fed7aa" onclick="event.stopPropagation()">📝 Open Recruitment &amp; TET Study (22 pgs) ↗</a>
+          </div>
+        </div>
+        <div class="pc-arrow">↗</div>
+      </div>
+
+    </div>
+
+  </div>
 </section>
+
 <!-- AWARDS HORIZONTAL SCROLL -->
 <section id="awards" class="pad">
   <div class="w"><div class="chip rev">Awards &amp; Certificates · पुरस्कार</div><h2 class="sh rev">Recognitions &amp; <span class="g">Achievements</span></h2></div>
@@ -1639,7 +1797,7 @@ if (statsEl) {
 }
 
 /* ── DOT NAVIGATION ──────────────────────────── */
-const sections = ['hero','about','skills','bedcourse','projects','awards','testi','reflection','gallery','contact'];
+const sections = ['hero','about','bedcourse','awards','testi','reflection','contact'];
 const dots = document.querySelectorAll('.dn');
 const dotObs = new IntersectionObserver(entries => {
   entries.forEach(e => {
@@ -1683,7 +1841,15 @@ semBtns.forEach(btn => {
     semBtns.forEach(b => b.classList.remove('on'));
     document.querySelectorAll('.span').forEach(p => p.classList.remove('on'));
     btn.classList.add('on');
-    document.getElementById(btn.dataset.sp).classList.add('on');
+    const target = document.getElementById(btn.dataset.sp);
+    if (target) {
+      target.classList.add('on');
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      target.querySelectorAll('.rev').forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }
   });
 });
 
